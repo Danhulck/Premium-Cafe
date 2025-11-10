@@ -1,0 +1,36 @@
+<section class="carrinho">
+  <h2>🛍️ Seu Carrinho</h2>
+
+  <div *ngIf="itens.length > 0; else vazio">
+    <div class="item" *ngFor="let item of itens">
+      <img [src]="item.produto.imagem" alt="{{ item.produto.nome }}" class="thumb" />
+
+      <div class="info">
+        <h3>{{ item.produto.nome }}</h3>
+        <p>{{ item.variante.nome }}</p>
+        <p>Preço: R$ {{ item.variante.preco.toFixed(2) }}</p>
+
+        <div class="acoes">
+          <button (click)="diminuirQuantidade(item)">-</button>
+          <span>{{ item.quantidade }}</span>
+          <button (click)="aumentarQuantidade(item)">+</button>
+          <button class="remover" (click)="removerItem(item)">Remover</button>
+        </div>
+      </div>
+
+      <div class="subtotal">
+        <strong>Total:</strong>
+        <p>R$ {{ item.total.toFixed(2) }}</p>
+      </div>
+    </div>
+
+    <div class="resumo">
+      <h3>Total da compra: <strong>R$ {{ total.toFixed(2) }}</strong></h3>
+      <button class="btn-limpar" (click)="limparCarrinho()">Limpar Carrinho</button>
+    </div>
+  </div>
+
+  <ng-template #vazio>
+    <p>Seu carrinho está vazio.</p>
+  </ng-template>
+</section>

@@ -1,0 +1,66 @@
+<section class="cardapio-section">
+  <h1 class="titulo">Produtos</h1>
+
+  <!-- 🔍 FILTROS -->
+  <div class="filtros-container">
+    <!-- 🔍 Campo de busca estilizado -->
+  <div id="poda">
+    <div class="border"></div>
+    <div id="main">
+      <input
+        placeholder="Buscar no cardápio..."
+        type="text"
+        name="text"
+        class="input"
+        [(ngModel)]="termoBusca"
+        (input)="filtrarProdutos()"
+      />
+
+      <div id="search-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          height="22"
+          fill="none"
+        >
+          <circle r="8" cy="11" cx="11"></circle>
+          <line y2="16.65" y1="22" x2="16.65" x1="22"></line>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+
+    <div class="categorias-container">
+      <label *ngFor="let categoria of categoriasUnicas">
+        <input
+          type="checkbox"
+          [(ngModel)]="filtrosSelecionados[categoria]"
+          (change)="filtrarProdutos()"
+        />
+        {{ categoria }}
+      </label>
+    </div>
+  </div>
+
+  <!-- 🧃 GRID DE PRODUTOS -->
+  <div class="grid-cardapio">
+    <div
+      class="card-produto"
+      *ngFor="let produto of produtosFiltrados"
+      (click)="verDetalhes(produto.id)"
+    >
+      <div class="img-container">
+        <img [src]="produto.imagem" [alt]="produto.nome" />
+      </div>
+      <div class="card-info">
+        <h3>{{ produto.nome }}</h3>
+        <p class="preco">R$ {{ produto.preco | number: '1.2-2' }}</p>
+      </div>
+    </div>
+  </div>
+</section>

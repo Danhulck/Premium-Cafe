@@ -1,0 +1,53 @@
+<header class="custom-header" [class.search-active]="searchActive">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- TOPO: BUSCA À ESQUERDA, LOGO CENTRALIZADA, USUÁRIO E CARRINHO À DIREITA -->
+  <div class="header-top">
+    <!-- BUSCA À ESQUERDA -->
+    <div class="header-left" *ngIf="!searchActive">
+      <button class="icon-btn search-btn" (click)="toggleSearch($event)" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+    <!-- LOGO CENTRALIZADA -->
+    <div class="header-logo" *ngIf="!searchActive">
+      <img src="assets/PremiumNbg.png" alt="Logo" />
+      <!-- Use caminho de assets servido pelo Angular (src/assets) -->
+    </div>
+
+    <!-- USUÁRIO E CARRINHO À DIREITA -->
+    <div class="header-right" *ngIf="!searchActive">
+      <button class="icon-btn" aria-label="Usuário">
+        <i class="fa-regular fa-user"></i>
+      </button>
+      <button class="icon-btn cart-btn" aria-label="Carrinho">
+        <a routerLink="/carrinho" routerLinkActive="active">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+        <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- NAVBAR ABAIXO DA LOGO -->
+  <nav class="header-nav" *ngIf="!searchActive">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/cardapio" routerLinkActive="active">Cardápio</a>
+  </nav>
+
+  <!-- CAMPO DE BUSCA EXPANDIDO -->
+  <div class="search-expanded" *ngIf="searchActive">
+    <input
+      type="text"
+      class="search-input-expanded"
+      placeholder="Pesquisar cafés, produtos..."
+      [(ngModel)]="searchQuery"
+      (input)="onSearchInput($event)"
+      autofocus
+    />
+    <button class="close-search-btn" (click)="toggleSearch($event)">
+      <i class="fa-solid fa-times"></i>
+    </button>
+  </div>
+</header>

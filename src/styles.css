@@ -1,0 +1,36 @@
+/* Reset e estilos globais básicos */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0; /* remove as margens brancas padrão do navegador */
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	background: #fff; /* cor de fundo padrão da aplicação */
+	color: #111;
+}
+
+/* app-root e main ocupando largura total por padrão */
+app-root, main {
+	display: block;
+	width: 100%;
+}
+
+/* utilitário para elementos full-bleed (usado por hero/footer) */
+.full-bleed {
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+}
+
+/* garanti que o footer fique colado na base quando necessário (opcional) */
+.site-footer-spacer {
+	min-height: 1px;
+}

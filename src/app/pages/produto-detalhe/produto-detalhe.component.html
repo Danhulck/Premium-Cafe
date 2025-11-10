@@ -1,0 +1,77 @@
+<section class="produto-detalhe" *ngIf="produto">
+  <div class="produto-container">
+    <div class="imagem-container">
+      <img [src]="produto.imagem" [alt]="produto.nome" class="produto-img" />
+    </div>
+
+    <div class="produto-info">
+      <p class="categoria">PREMIUM CAFÉ</p>
+      <h2 class="titulo">{{ produto.nome }}</h2>
+      <p class="preco">
+        R$
+        {{
+          (varianteSelecionada
+            ? varianteSelecionada.preco
+            : produto.variantes[0].preco
+          ).toFixed(2)
+        }}
+        BRL
+      </p>
+
+      <div class="variantes">
+        <p class="label">Tipos</p>
+        <div class="botoes-variantes">
+          <button
+            *ngFor="let v of produto.variantes"
+            (click)="selecionarVariante(v)"
+            [class.selecionado]="v === varianteSelecionada"
+          >
+            {{ v.nome }}
+          </button>
+        </div>
+      </div>
+
+      <div class="quantidade-container">
+        <p class="label">Quantidade</p>
+        <div class="quantidade-botoes">
+          <button (click)="alterarQuantidade(-1)">−</button>
+          <span>{{ quantidade }}</span>
+          <button (click)="alterarQuantidade(1)">+</button>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button class="btn-carrinho" (click)="adicionarAoCarrinho()">
+          Adicionar ao carrinho
+        </button>
+        <button class="btn-comprar">Compre já</button>
+      </div>
+
+      <p class="mensagem" *ngIf="mensagem">{{ mensagem }}</p>
+    </div>
+  </div>
+</section>
+<!-- seção principal existente -->
+<section class="produto-detalhe" *ngIf="produto">
+  <div class="produto-container">
+    <!-- ... conteúdo anterior ... -->
+  </div>
+</section>
+
+<!-- NOVA SEÇÃO: Produtos Recomendados -->
+<section class="recomendados" *ngIf="produtosRecomendados.length > 0">
+  <h3 class="titulo-recomendados">Você também pode gostar de:</h3>
+
+  <div class="lista-recomendados">
+    <div
+      class="card-recomendado"
+      *ngFor="let item of produtosRecomendados"
+      (click)="abrirProduto(item.id)"
+    >
+      <img [src]="item.imagem" [alt]="item.nome" />
+      <h4>{{ item.nome }}</h4>
+      <p>R$ {{ item.preco.toFixed(2) }}</p>
+    </div>
+  </div>
+</section>
+

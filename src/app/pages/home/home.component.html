@@ -1,0 +1,216 @@
+<main class="home-main">
+  <!-- Seção com GIF de fundo -->
+  <section class="hero-gif">
+    <div class="overlay">
+      <h2>O aroma do seu dia começa aqui</h2>
+    </div>
+  </section>
+  <!-- Seção Sabores que despertam os sentidos -->
+  <section class="image-text-section">
+    <div class="image-container">
+      <img src="../../../assets/graosDeCafe.jpg" alt="Café premium" />
+    </div>
+
+    <div class="text-container">
+      <h2>Sabores que despertam os sentidos.</h2>
+
+      <p>
+        Na <strong>Premium Café</strong>, cada produto é preparado com paixão e qualidade.
+      </p>
+
+      <p>
+        Dos grãos selecionados aos doces artesanais, oferecemos uma experiência gourmet que transforma
+        o simples ato de tomar café em um momento inesquecível.
+      </p>
+
+      <p>
+        Descubra o sabor autêntico que só a Premium Café oferece.
+      </p>
+
+      <a routerLink="/cardapio" routerLinkActive="active" style="text-decoration: none;">
+        <button class="button">Conheça Nossos Produtos</button>
+      </a>
+    </div>
+  </section>
+
+  <section class="multi-column-section">
+    <h2 class="section-title">Venha e Descubra!</h2>
+
+    <div class="columns">
+      <!-- Bebidas -->
+      <div class="column">
+        <img src="../../../assets/Brazilian Coffee.jpeg" alt="Bebidas" class="category-img" />
+        <h3>Bebidas</h3>
+        <p>As melhores combinações em um só lugar!</p>
+        <p>Na <strong>Premium Café</strong>, você encontra cafés especiais, bebidas geladas, chás e delícias preparadas com qualidade e paixão.</p>
+        <p>Experimente e descubra o sabor premium que transforma seu dia.</p>
+        <a [routerLink]="['/cardapio']" [queryParams]="{ filtro: 'bebidas' }" class="bck-grnd">
+          <span class="style"></span>Ver mais
+        </a>
+
+      </div>
+
+      <!-- Doces -->
+      <div class="column">
+        <img src="../../../assets/BoloDeChocolate.jpg" alt="Doces" class="category-img" />
+        <h3>Doces</h3>
+        <p>Descubra o prazer de saborear doces artesanais preparados com ingredientes selecionados e o toque especial da<strong> Premium Café.</strong></p>
+        <p>Cada receita é feita com equilíbrio e delicadeza, combinando texturas, aromas e sabores que transformam o simples em extraordinário</p>
+        <a [routerLink]="['/cardapio']" [queryParams]="{ filtro: 'doces' }" class="bck-grnd">
+          <span class="style"></span>Ver mais
+        </a>
+
+      </div>
+
+      <!-- Salgados -->
+      <div class="column">
+        <img src="../../../assets/cuscuz.jpeg" alt="Salgados" class="category-img" />
+        <h3>Salgados</h3>
+        <p>Sabores autênticos e qualidade em cada detalhe.</p>
+        <p>Na <strong>Premium Café</strong>, oferecemos uma seleção de salgados artesanais, preparados com massas leves e recheios cuidadosamente temperados.</p>
+        <p>Perfeitos para quem busca uma experiência gastronômica equilibrada entre sabor e elegância.</p>
+        <a [routerLink]="['/cardapio']" [queryParams]="{ filtro: 'salgados' }" class="bck-grnd">
+          <span class="style"></span>Ver mais
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO PRODUTO EM DESTAQUE -->
+  <section class="featured-product-section">
+    <h2 class="featured-title">Experimente do Nosso Melhor Café:</h2>
+
+    <div class="featured-product-container">
+      <div class="featured-image">
+        <img src="../../../assets/cafe arabico.jpg" alt="Café especial" />
+      </div>
+
+      <div class="featured-info">
+        <span class="product-category">Premium Café</span>
+        <h3 class="product-name">Coffea Arabica</h3>
+        <p class="product-description">
+          Experimente o sabor equilibrado e marcante do nosso <strong>Coffea Arabica</strong>.
+          Um café premium de aroma intenso, torra média e notas suaves de chocolate e caramelo.
+        </p>
+
+        <div class="product-price">R$ 29,99 BRL</div>
+
+        <div class="quantity-control">
+          <button (click)="quantity = Math.max(1, quantity - 1)">-</button>
+          <span>{{ quantity || 1 }}</span>
+          <button (click)="quantity = (quantity || 1) + 1">+</button>
+        </div>
+
+        <div class="product-buttons">
+          <button class="add-cart-btn">Adicionar ao carrinho</button>
+          <button class="buy-now-btn">Compre já</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO Black 1 - IMAGEM À ESQUERDA -->
+  <section class="produto-destaque">
+    <div class="produto-container">
+      <div class="produto-imagem">
+        <img src="../../../assets/cuscuz.jpeg" alt="Cuscuz" />
+      </div>
+      <div class="produto-texto">
+        <span class="produto-categoria">Melhor Salgado</span>
+        <h2 class="produto-titulo">Cuscuz</h2>
+        <p>
+          Da parceria entre o sabor nordestino e o cuidado artesanal da <strong>Casa da Biza</strong>, nasce o nosso
+          <strong>Cuscuz Tradicional</strong> — uma verdadeira homenagem às receitas de família que atravessam gerações.
+        </p>
+        <p>
+          Preparado com <strong>ingredientes selecionados</strong> e aquele <strong>toque caseiro irresistível</strong>,
+          ele entrega uma textura leve, sabor autêntico e aroma que desperta memórias afetivas.
+        </p>
+        <p>
+          Ideal para acompanhar um café fresquinho do <strong>Premium Café</strong>, o <strong>Cuscuz da Casa da Biza</strong>
+          une tradição, qualidade e afeto em cada garfada — uma experiência simples, genuína e inesquecível.
+        </p>
+        <a routerLink="/produto/12" routerLinkActive="active" style="text-decoration: none;">
+          <button class="Btn"></button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO Black 2 - IMAGEM À DIREITA -->
+  <section class="produto-destaque invertido">
+    <div class="produto-container">
+      <div class="produto-imagem">
+        <img src="../../../assets/BoloDeChocolate.jpg" alt="Bolo de Chocolate" />
+      </div>
+      <div class="produto-texto">
+        <span class="produto-categoria">Melhor Doce</span>
+        <h2 class="produto-titulo">Bolo de Chocolate</h2>
+        <p>
+          No <strong>Premium Café</strong>, acreditamos que a doçura também pode ser uma forma de arte — e o nosso
+          <strong>Bolo de Chocolate</strong> é a expressão perfeita disso.
+        </p>
+        <p>
+          Feito com <strong>chocolate nobre</strong> e preparado artesanalmente, ele possui uma
+          <strong>textura macia</strong>, <strong>sabor intenso</strong> e uma <strong>cobertura cremosa</strong> que derrete na boca.
+          Cada fatia revela o equilíbrio ideal entre o amargo do cacau e a delicadeza do açúcar na medida certa.
+        </p>
+        <p>
+          Um verdadeiro convite à indulgência, o <strong>Bolo de Chocolate</strong> da <strong>Premium Café</strong> é perfeito
+          para acompanhar um café especial ou para transformar qualquer momento em uma experiência inesquecível.
+        </p>
+        <a routerLink="/produto/10" routerLinkActive="active" style="text-decoration: none;">
+          <button class="Btn"></button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO Black 3 - IMAGEM À ESQUERDA -->
+  <section class="produto-destaque">
+    <div class="produto-container">
+      <div class="produto-imagem">
+        <img src="../../../assets/mocha-gelado.png" alt="Cuscuz" />
+      </div>
+      <div class="produto-texto">
+        <span class="produto-categoria">Melhor Bebida</span>
+        <h2 class="produto-titulo">Mocha Gelado Premium</h2>
+        <p>
+          No <strong>Premium Café</strong>, cada gole é uma experiência única — e o nosso <strong>Mocha Gelado Premium</strong> é a prova disso. Feito com <strong>café 100% arábica, chocolate belga artesanal e leite cremoso perfeitamente gelado</strong>, essa bebida combina o equilíbrio <strong>ideal entre intensidade, suavidade e frescor</strong>.
+        </p>
+        <p>
+          Com um aroma irresistível e textura aveludada, o <strong>Mocha Gelado Premium</strong> é a escolha perfeita para quem busca <strong>refrescância sem abrir mão do sabor encorpado do café gourmet</strong>. Perfeito para qualquer momento do dia, ele transforma uma simples pausa em um verdadeiro ritual de prazer.
+        </p>
+
+        <a routerLink="/produto/11" routerLinkActive="active" style="text-decoration: none;">
+          <button class="Btn"></button>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE INSCRIÇÃO -->
+  <section class="newsletter-section">
+    <h2 class="newsletter-title">Subscribe to our emails</h2>
+    <p class="newsletter-subtitle">
+      Join our email list for exclusive offers and the latest news.
+    </p>
+
+    <form class="newsletter-form">
+      <input
+        type="email"
+        placeholder="E-mail"
+        required
+        class="newsletter-input"
+        name="email"
+      />
+      <button type="submit" class="newsletter-button">
+        <span>→</span>
+      </button>
+    </form>
+  </section>
+
+
+</main>

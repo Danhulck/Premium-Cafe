@@ -1,0 +1,83 @@
+.carrinho {
+  flex: 1; /* ocupa o espaço disponível */
+  min-height: calc(100vh - 200px); /* ajusta considerando header+footer */
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #f8f4ec;
+  color: #111;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+.item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.thumb {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 1rem;
+}
+
+.info {
+  flex: 1;
+}
+
+.info h3 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+
+.acoes button {
+  background: #d7b697;
+  color: #fff;
+  border: none;
+  padding: .4rem .8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.acoes .remover {
+  background: #e57373;
+}
+
+.acoes span {
+  font-weight: bold;
+  min-width: 24px;
+  text-align: center;
+}
+
+.subtotal {
+  text-align: right;
+  min-width: 100px;
+}
+
+.resumo {
+  text-align: right;
+  margin-top: 1.5rem;
+}
+
+.btn-limpar {
+  background: #e57373;
+  color: #fff;
+  border: none;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
